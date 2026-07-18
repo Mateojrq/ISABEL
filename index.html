@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seis miradas, seis canciones</title>
+
+<!-- Tipografías -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Cursor personalizado: una pupila que te sigue -->
+<div class="pupil-cursor" id="pupilCursor"></div>
+
+<!-- Fondo de partículas tipo constelación -->
+<div id="tsparticles"></div>
+
+<!-- ============ PANTALLA DE INICIO ============ -->
+<section id="hero" class="hero">
+  <div class="hero-eye">
+    <svg viewBox="0 0 300 160" class="eye-svg" id="heroEyeSvg">
+      <defs>
+        <radialGradient id="irisGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"  stop-color="#8a9a4a" />
+          <stop offset="42%" stop-color="#8a9a4a" />
+          <stop offset="66%" stop-color="#b9962f" />
+          <stop offset="88%" stop-color="#6e4d1c" />
+          <stop offset="100%" stop-color="#241708" />
+        </radialGradient>
+      </defs>
+      <path id="heroEyeLid" class="eye-lid" d="M 10 80 Q 150 80 290 80 Q 150 80 10 80 Z"/>
+      <clipPath id="heroClip">
+        <path id="heroClipPath" d="M 10 80 Q 150 80 290 80 Q 150 80 10 80 Z"/>
+      </clipPath>
+      <g clip-path="url(#heroClip)">
+        <rect x="0" y="0" width="300" height="160" class="sclera" />
+        <circle cx="150" cy="80" r="55" class="iris" />
+        <g id="irisTexture"></g>
+        <circle cx="150" cy="80" r="24" class="pupil" />
+        <circle cx="138" cy="65" r="8" class="glint" />
+      </g>
+      <path class="eye-outline" d="M 10 80 Q 150 10 290 80 Q 150 150 10 80 Z"/>
+    </svg>
+  </div>
+
+  <p class="eyebrow">una dedicatoria hecha de miradas</p>
+  <h1 class="hero-title">Seis canciones<br>para seis instantes<br>en tus ojos</h1>
+  <p class="hero-sub" id="heroSub"></p>
+
+  <button class="btn-open" id="btnOpen">
+    <span>abrir los ojos</span>
+  </button>
+  <p class="hero-hint">actívalo con sonido para vivir la experiencia completa</p>
+</section>
+
+<!-- ============ CAPÍTULOS ============ -->
+<main id="chapters"></main>
+
+<!-- ============ CIERRE ============ -->
+<section id="outro" class="outro">
+  <div class="outro-inner">
+    <p class="outro-eyebrow">y aún faltan más miradas por escribir</p>
+    <h2 class="outro-title">Cada canción<br>te queda mejor a ti<br>que a cualquier otra voz</h2>
+    <p class="outro-signature">con toda la calma del mundo,<br>quien no deja de mirarte.</p>
+    <button class="btn-replay" id="btnReplay">volver a empezar</button>
+  </div>
+</section>
+
+<!-- Barra de reproducción flotante -->
+<div class="now-playing" id="nowPlaying">
+  <div class="np-eye" id="npToggle">
+    <svg viewBox="0 0 60 34" class="np-eye-svg">
+      <path class="np-lid" d="M2 17 Q30 17 58 17"/>
+      <circle class="np-iris" cx="30" cy="17" r="10"/>
+      <circle class="np-pupil" cx="30" cy="17" r="4.5"/>
+    </svg>
+  </div>
+  <div class="np-info">
+    <p class="np-chapter" id="npChapter">—</p>
+    <p class="np-song" id="npSong">—</p>
+  </div>
+  <div class="np-bars" id="npBars">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ============ LIBRERÍAS ============ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+
+<script src="js/script.js"></script>
+</body>
+</html>
